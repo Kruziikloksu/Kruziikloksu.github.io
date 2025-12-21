@@ -327,8 +327,21 @@ Full-Width Styles
 .header-controls .btn-flat i{ font-size:20px }
 .header-controls .btn-flat:hover{ background: rgba(255,255,255,0.03); }
 
+/* Back button placed at the far left of the header */
+#header_back_btn{ order: -2; display: inline-flex; align-items: center; justify-content: center; padding: 6px; border-radius: 6px; background: transparent; color: #c9d1d9; border: none; min-width: 36px; height: 36px; cursor: pointer; }
+#header_back_btn i{ font-size: 20px; }
+
 /* Ensure header title fits on one line and truncates if too long */
 #project_title{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block; max-width: calc(100% - 140px); }
+
+/* Ensure header title is vertically centered inside the fixed header */
+#header_wrap .inner #project_title{
+  margin: 0; /* remove any outer spacing */
+  display: flex;
+  align-items: center;
+  align-self: center;
+  line-height: 1; /* avoid extra leading */
+}
 #project_tagline{ display: none; }
 
 /* Make header title link inherit heading styles and be keyboard-focusable */

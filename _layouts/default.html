@@ -33,6 +33,7 @@
         <header class="inner">
           {% comment %} View on GitHub banner removed per request {% endcomment %}
 
+          <button id="header_back_btn" class="btn-flat" aria-label="返回上一页" onclick="(history.length>1?history.back():window.location='{{ '/' | relative_url }}')"><i class="material-icons">arrow_back</i></button>
           <h1 id="project_title"><a href="{{ '/' | relative_url }}">{{ site.title | default: site.github.repository_name }}</a></h1>
           <h2 id="project_tagline">{{ site.description | default: site.github.project_tagline }}</h2>
 
