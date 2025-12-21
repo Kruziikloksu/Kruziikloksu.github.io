@@ -7,6 +7,6 @@ plugins:
 
 # Kramdown settings: ensure heading IDs are generated for TOC include
 kramdown:
-	auto_ids: true
-	toc_levels: 1..6
-	hard_wrap: false
+  auto_ids: true
+  toc_levels: [1,2,3,4,5,6]
+  hard_wrap: false
