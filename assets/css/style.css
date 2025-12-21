@@ -148,6 +148,9 @@ body { box-sizing: border-box; color: #c9d1d9; background: #0d1117; font-size: 1
   --sidenav-collapsed-width: 56px;
   --maincard-max: 900px;
   --maincard-gap: 40px; /* extra gap around card */
+  --header-height: 46px;
+  --card-gap: 10px;
+  --sidenav-padding: 12px; /* internal padding for sidenav card */
 }
 
 h1, h2, h3, h4, h5, h6 { margin: 10px 0; font-weight: 700; color: #f0f6fc; font-family: 'Lucida Grande', 'Calibri', Helvetica, Arial, sans-serif; letter-spacing: -1px; }
@@ -231,6 +234,25 @@ Full-Width Styles
 
 #header_wrap { background: #161b22; }
 
+/* Fixed header: keep at top and reserve space for content. The height
+   is controlled by --header-height so other elements can align precisely. */
+#header_wrap{
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 99998;
+  height: var(--header-height);
+}
+
+/* Ensure the page content is pushed below the fixed header */
+#main_content_wrap{ padding-top: var(--header-height); box-sizing: border-box; }
+
+/* mobile tweaks: slightly taller header on narrow screens */
+@media (max-width: 480px){
+  :root{ --header-height: 72px; }
+}
+
 /* Compact header (smaller) */
 #header_wrap .inner { padding: 8px 12px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; white-space: nowrap; overflow: hidden; }
 
@@ -238,8 +260,8 @@ Full-Width Styles
   /* Align header content with the right edge of the sidenav card by
      using the same left gutter used by the content area. When the TOC is
      collapsed a body class is toggled so we can shrink this gutter. */
-  #header_wrap .inner{ padding-left: calc(var(--sidenav-width) + 24px); }
-  body.toc-collapsed #header_wrap .inner{ padding-left: calc(var(--sidenav-collapsed-width) + 24px); }
+  #header_wrap .inner{ padding-left: calc(var(--card-gap) + var(--sidenav-width) + 24px); }
+  body.toc-collapsed #header_wrap .inner, html.toc-collapsed #header_wrap .inner{ padding-left: calc(var(--card-gap) + var(--sidenav-collapsed-width) + 24px); }
 }
 
 @media (min-width: 900px){
@@ -297,7 +319,7 @@ Full-Width Styles
 }
 
 /* Material Design adjustments */
-#header_wrap .inner { box-shadow: none; border-radius: 4px; }
+#header_wrap .inner { box-shadow: none; border-radius: 4px; transition: padding-left 240ms ease; }
 
 /* header controls (buttons moved into header) */
 .header-controls{ order: -1; display:flex; gap:8px; align-items:center; margin-right: 8px; }

@@ -17,7 +17,7 @@
 /* Keep sidebar visible in viewport while scrolling */
 #sidebar{
   position: sticky;
-  top: 80px; /* distance from top of viewport; adjust if header height differs */
+  top: calc(var(--header-height) + var(--card-gap)); /* distance from top of viewport; align to header */
   align-self: start;
   z-index: 15;
 }
@@ -38,6 +38,7 @@
 .content_with_sidebar{
   max-width: 100%;
   width: 100%;
+  transition: padding-left 240ms ease;
 }
 
 .page_toc{
@@ -62,8 +63,17 @@
 @media (min-width: 900px){
   .content_with_sidebar > #sidebar .page_toc{
     position: sticky;
-    top: 80px;
+    top: calc(var(--header-height) + var(--card-gap));
     /* no max-height or overflow: allow page to scroll instead of sidebar */
+  }
+}
+
+/* Enforce symmetric outer gaps for the sidenav card so its top gap
+   from the header and its bottom gap to the viewport match exactly. */
+@media (min-width: 900px){
+  .sidenav.sidenav-fixed{
+    top: calc(var(--header-height) + var(--card-gap)) !important;
+    bottom: var(--card-gap) !important;
   }
 }
 
@@ -209,7 +219,19 @@
 @media (min-width: 900px){
   /* Keep sidenav a fixed column on the left and reserve space via padding on the
     main content container so centering is computed inside that padded area. */
-  .sidenav.sidenav-fixed{ width: 220px !important; position: fixed; left: 0; top: 16px; height: calc(100% - 32px); }
+  /* Reserve extra space at top so fixed header does not overlap the sidenav card */
+  /* Reserve space at top so the sidenav card sits exactly below the fixed header */
+  /* Reserve space at top and bottom so the sidenav card sits exactly below the fixed header
+     and keeps an equal gap at the bottom. Use --card-gap so both offsets are identical. */
+  .sidenav.sidenav-fixed{
+    width: 220px !important;
+    position: fixed;
+    left: 0;
+    top: calc(var(--header-height) + var(--card-gap));
+    bottom: var(--card-gap);
+    padding: var(--sidenav-padding);
+    box-sizing: border-box;
+  }
 
   /* Remove the in-flow sidebar width so the flex container doesn't shift. */
   .content_with_sidebar > #sidebar{ flex: 0 0 0 !important; max-width: 0 !important; width: 0 !important; padding: 0 !important; border: none !important; }
@@ -241,6 +263,13 @@
       relative to the page viewport rather than inside a padded area. */
     .content_with_sidebar.sidenav-collapsed{ padding-left: 0 !important; }
 
+    /* Also apply collapsed layout early when rendered with html.toc-collapsed
+       so the initial paint matches the saved preference (prevents flash). */
+    html.toc-collapsed .content_with_sidebar{ padding-left: calc(var(--sidenav-collapsed-width) + 24px) !important; }
+    html.toc-collapsed .inner.content_with_sidebar{ max-width: 100% !important; width: 100% !important; }
+    html.toc-collapsed .content_with_sidebar > #main_content{ max-width: var(--maincard-max); margin: 0 auto; padding-right: 24px; box-sizing: border-box; display: flex; justify-content: center; }
+    html.toc-collapsed .sidenav{ transform: translateX(-120%) !important; pointer-events: none !important; opacity: 0 !important; }
+
   /* Allow the outer .inner container that wraps the content_with_sidebar
      to expand beyond the site default so the main card can truly center
      inside the padded area. This overrides the smaller global `.inner`
@@ -269,20 +298,23 @@
   }
   /* Ensure the TOC container becomes scrollable when content is too tall for viewport */
   .sidenav .toc-container{
-    max-height: calc(100vh - 180px);
+    /* compute available height relative to header and equal top/bottom gaps */
+    max-height: calc(100vh - var(--header-height) - (2 * var(--card-gap)));
     overflow: auto;
     -webkit-overflow-scrolling: touch;
   }
   /* Slightly different reserved space when sidenav is fixed on wide screens */
-  .sidenav.sidenav-fixed .toc-container{
-    max-height: calc(100vh - 160px);
+  .sidenav.sidenav-fixed .toc-container{ 
+    /* fit inside the viewport: subtract header + outer gaps + card internal paddings */
+    max-height: calc(100vh - var(--header-height) - (2 * var(--card-gap)) - (2 * var(--sidenav-padding)));
     overflow: auto;
+    -webkit-overflow-scrolling: touch;
   }
   /* when collapsed, reduce left padding of the content container so the main card
      recenters into the smaller available area */
     /* When sidenav collapses, reduce the left padding so the whole main column
        shifts left into the freed space. This moves the page body (not only the card). */
-    .content_with_sidebar.sidenav-collapsed{ padding-left: calc(var(--sidenav-collapsed-width) + 24px) !important; }
+    .content_with_sidebar.sidenav-collapsed{ padding-left: 0 !important; }
 
      /* Centering is handled by the #main_content container; avoid overriding
        the card here to prevent conflicting rules. */
@@ -296,12 +328,33 @@
 /* Sidebar handle styling (desktop) */
 #toc_handle.toc-handle{ display: none; }
 @media (min-width: 900px){
-  #toc_handle.toc-handle{ display: flex; position: fixed; top: 64px; left: calc(var(--sidenav-width) + 12px); width: 36px; height: 36px; align-items: center; justify-content: center; background: rgba(255,255,255,0.03); border-radius: 8px; box-shadow: 0 6px 16px rgba(2,6,23,0.4); z-index: 10001; cursor: pointer; transition: left 240ms ease, background 180ms ease; }
+  #toc_handle.toc-handle{ display: flex; position: fixed; top: calc(var(--header-height) + 10px); left: calc(var(--sidenav-width) + 12px); width: 36px; height: 36px; align-items: center; justify-content: center; background: rgba(255,255,255,0.03); border-radius: 8px; box-shadow: 0 6px 16px rgba(2,6,23,0.4); z-index: 10001; cursor: pointer; transition: left 240ms ease, background 180ms ease; }
   #toc_handle.toc-handle::after{ content: "chevron_left"; font-family: 'Material Icons'; color: #c9d1d9; font-size: 20px; }
-  body.toc-collapsed #toc_handle.toc-handle{ left: calc(var(--sidenav-collapsed-width) + 12px); }
-  body.toc-collapsed #toc_handle.toc-handle::after{ content: "chevron_right"; }
+  body.toc-collapsed #toc_handle.toc-handle,
+  html.toc-collapsed #toc_handle.toc-handle{ left: calc(var(--sidenav-collapsed-width) + 12px); }
+  body.toc-collapsed #toc_handle.toc-handle::after,
+  html.toc-collapsed #toc_handle.toc-handle::after{ content: "chevron_right"; }
   /* hide the header toggle on desktop since handle replaces it */
   .header-controls #toc_toggle_btn{ display: none !important; }
+}
+
+/* Final high-specificity overrides to defeat Materialize defaults that set
+   .sidenav { height: calc(100% + 60px); height: 100%; padding-bottom:60px }.
+   These force the sidenav to size by viewport and our CSS variables instead. */
+@media (min-width: 900px){
+  /* target the actual element id and common classes to maximize specificity */
+  #slide-out.sidenav, .sidenav.sidenav-fixed, .sidenav{
+    height: auto !important;
+    max-height: none !important;
+    padding-bottom: calc(var(--sidenav-padding)) !important;
+    overflow: visible !important;
+  }
+  /* ensure inner scroll container is constrained by viewport and variables */
+  #slide-out .toc-container, .sidenav.sidenav-fixed .toc-container, .sidenav .toc-container{
+    max-height: calc(100vh - var(--header-height) - (2 * var(--card-gap)) - (2 * var(--sidenav-padding))) !important;
+    height: auto !important;
+    overflow-y: auto !important;
+  }
 }
 
 /* Single toggle button in header: visible on desktop; legacy separate buttons hidden. */
@@ -339,3 +392,5 @@
 @media (min-width: 900px){
   #toc_toggle_btn{ display: inline-flex !important; visibility: visible !important; opacity: 1 !important; z-index: 9999 !important; }
 }
+
+
