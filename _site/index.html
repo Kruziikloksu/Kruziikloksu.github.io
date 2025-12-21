@@ -5,7 +5,11 @@
     <meta charset='utf-8'>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,maximum-scale=2">
-    <link rel="stylesheet" type="text/css" media="screen" href="/assets/css/style.css?v=2e39323335e4842468b911c02ae84b91552c42f1">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link rel="stylesheet" type="text/css" media="screen" href="/assets/css/style.css?v=3ea73794143cb8bc6e6e6d6b3bdf7bd77aebd665">
+    <link rel="stylesheet" type="text/css" media="screen" href="/assets/css/toc-sidebar.css?v=3ea73794143cb8bc6e6e6d6b3bdf7bd77aebd665">
+    <link rel="stylesheet" type="text/css" media="screen" href="/assets/css/dark-override.css?v=3ea73794143cb8bc6e6e6d6b3bdf7bd77aebd665">
 
 <!-- Begin Jekyll SEO tag v2.8.0 -->
 <title>AWOO</title>
@@ -35,17 +39,20 @@
 
   </head>
 
-  <body>
-
-    <!-- HEADER -->
+  <body><!-- HEADER -->
     <div id="header_wrap" class="outer">
         <header class="inner">
           
-            <a id="forkme_banner" href="https://github.com/Kruziikloksu/Kruziikloksu.github.io">View on GitHub</a>
-          
 
-          <h1 id="project_title">AWOO</h1>
+          <h1 id="project_title"><a href="/">AWOO</a></h1>
           <h2 id="project_tagline"></h2>
+
+          
+          <div class="header-controls">
+            <!-- mobile trigger: shown on small screens -->
+            <a href="#" data-target="slide-out" class="sidenav-trigger hide-on-med-and-up"><i class="material-icons">menu</i></a>
+          </div>
+          
 
           
         </header>
@@ -53,8 +60,20 @@
 
     <!-- MAIN CONTENT -->
     <div id="main_content_wrap" class="outer">
-      <section id="main_content" class="inner">
-        <h1 id="awoo">AWOO!!!</h1>
+      <div class="inner content_with_sidebar">
+        
+          <!-- Materialize sidenav: fixed on desktop, collapsible on mobile -->
+          <ul id="slide-out" class="sidenav sidenav-fixed">
+            <li class="sidebar-controls">
+              <a class="subheader">目录</a>
+            </li>
+            <li><div class="toc-container"><ul class="page_toc"><li><a href="#awoo">AWOO!!!</a></li></ul></div></li>
+          </ul>
+          <!-- Sidebar handle for desktop: toggles collapse -->
+          <div id="toc_handle" class="toc-handle hide-on-med-and-down" role="button" aria-label="Toggle sidebar" tabindex="0"></div>
+        
+
+        <section id="main_content"><div class="main_card"><h1 id="awoo">AWOO!!!</h1>
 
 <ul>
 
@@ -63,9 +82,12 @@
 </li>
 
 </ul>
-
-      </section>
+</div></section>
+      </div>
     </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script src="/assets/js/toc-toggle.js"></script>
+    <!-- toc-position.js disabled (caused unresponsive behaviour). Re-enable with a safe/throttled version if needed. -->
 
     <!-- FOOTER  -->
     <div id="footer_wrap" class="outer">
