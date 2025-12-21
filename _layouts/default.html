@@ -54,17 +54,19 @@
 
     <!-- MAIN CONTENT -->
     <div id="main_content_wrap" class="outer">
-      <div class="inner content_with_sidebar">
+      <div class="inner content_with_sidebar{% if toc_block != '' %}{% unless page.url == '/' or page.url == '/index.html' %} has-sidenav{% endunless %}{% endif %}">
         {% if toc_block != '' %}
-          <!-- Materialize sidenav: fixed on desktop, collapsible on mobile -->
-          <ul id="slide-out" class="sidenav sidenav-fixed">
-            <li class="sidebar-controls">
-              <a class="subheader">目录</a>
-            </li>
-            <li><div class="toc-container">{{ toc_block }}</div></li>
-          </ul>
-          <!-- Sidebar handle for desktop: toggles collapse -->
-          <div id="toc_handle" class="toc-handle hide-on-med-and-down" role="button" aria-label="Toggle sidebar" tabindex="0"></div>
+          {% unless page.url == '/' or page.url == '/index.html' %}
+            <!-- Materialize sidenav: fixed on desktop, collapsible on mobile -->
+            <ul id="slide-out" class="sidenav sidenav-fixed">
+              <li class="sidebar-controls">
+                <a class="subheader">目录</a>
+              </li>
+              <li><div class="toc-container">{{ toc_block }}</div></li>
+            </ul>
+            <!-- Sidebar handle for desktop: toggles collapse -->
+            <div id="toc_handle" class="toc-handle hide-on-med-and-down" role="button" aria-label="Toggle sidebar" tabindex="0"></div>
+          {% endunless %}
         {% endif %}
 
         <section id="main_content"><div class="main_card">{{ content }}</div></section>

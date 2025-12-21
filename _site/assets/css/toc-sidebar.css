@@ -238,7 +238,7 @@
 
   /* Reserve space for the visible sidenav by padding the content container.
     The main card will then be centered within this padded area. */
-  .content_with_sidebar{ padding-left: calc(var(--sidenav-width) + 24px); box-sizing: border-box; }
+  .content_with_sidebar.has-sidenav{ padding-left: calc(var(--sidenav-width) + 24px); box-sizing: border-box; }
 
   .inner.content_with_sidebar{
     /* Do not force outer container wider than the viewport; pick the smaller
@@ -263,12 +263,12 @@
       relative to the page viewport rather than inside a padded area. */
     .content_with_sidebar.sidenav-collapsed{ padding-left: 0 !important; }
 
-    /* Also apply collapsed layout early when rendered with html.toc-collapsed
+     /* Also apply collapsed layout early when rendered with html.toc-collapsed
        so the initial paint matches the saved preference (prevents flash). */
-    html.toc-collapsed .content_with_sidebar{ padding-left: calc(var(--sidenav-collapsed-width) + 24px) !important; }
-    html.toc-collapsed .inner.content_with_sidebar{ max-width: 100% !important; width: 100% !important; }
-    html.toc-collapsed .content_with_sidebar > #main_content{ max-width: var(--maincard-max); margin: 0 auto; padding-right: 24px; box-sizing: border-box; display: flex; justify-content: center; }
-    html.toc-collapsed .sidenav{ transform: translateX(-120%) !important; pointer-events: none !important; opacity: 0 !important; }
+     html.toc-collapsed .content_with_sidebar.has-sidenav{ padding-left: calc(var(--sidenav-collapsed-width) + 24px) !important; }
+     html.toc-collapsed .inner.content_with_sidebar{ max-width: 100% !important; width: 100% !important; }
+     html.toc-collapsed .content_with_sidebar.has-sidenav > #main_content{ max-width: var(--maincard-max); margin: 0 auto; padding-right: 24px; box-sizing: border-box; display: flex; justify-content: center; }
+     html.toc-collapsed .sidenav{ transform: translateX(-120%) !important; pointer-events: none !important; opacity: 0 !important; }
 
   /* Allow the outer .inner container that wraps the content_with_sidebar
      to expand beyond the site default so the main card can truly center
