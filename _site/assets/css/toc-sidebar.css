@@ -267,6 +267,17 @@
     box-shadow: 0 6px 12px rgba(2,6,23,0.35) !important;
     background: rgba(11,18,32,0.75) !important;
   }
+  /* Ensure the TOC container becomes scrollable when content is too tall for viewport */
+  .sidenav .toc-container{
+    max-height: calc(100vh - 180px);
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  /* Slightly different reserved space when sidenav is fixed on wide screens */
+  .sidenav.sidenav-fixed .toc-container{
+    max-height: calc(100vh - 160px);
+    overflow: auto;
+  }
   /* when collapsed, reduce left padding of the content container so the main card
      recenters into the smaller available area */
     /* When sidenav collapses, reduce the left padding so the whole main column
@@ -276,6 +287,11 @@
      /* Centering is handled by the #main_content container; avoid overriding
        the card here to prevent conflicting rules. */
 }
+
+/* Minimal scrollbar styling for modern browsers */
+.toc-container::-webkit-scrollbar{ width: 10px; }
+.toc-container::-webkit-scrollbar-thumb{ background: rgba(255,255,255,0.06); border-radius: 6px; }
+.toc-container::-webkit-scrollbar-track{ background: transparent; }
 
 /* Sidebar handle styling (desktop) */
 #toc_handle.toc-handle{ display: none; }
