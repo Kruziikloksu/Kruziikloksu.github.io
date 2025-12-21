@@ -321,6 +321,12 @@ Full-Width Styles
 .toc-toggle{ background: rgba(255,255,255,0.03); border-radius: 6px; padding: 6px; }
 .toc-toggle:hover{ background: rgba(88,166,255,0.06); }
 
+/* Make post lists on index pages have full-line clickable items */
+.posts-list{ list-style: none; padding-left: 0; margin: 12px 0; }
+.posts-list li{ margin: 0 0 6px 0; }
+.posts-list li a{ display: block; padding: 8px 12px; color: inherit; background: rgba(255,255,255,0.02); border-radius: 6px; text-decoration: none; }
+.posts-list li a:hover{ background: rgba(255,255,255,0.04); text-decoration: none; }
+
 /* Subtle card style for inner blocks (e.g., code, blockquote) */
 blockquote, pre, table { background: rgba(255,255,255,0.02); border-radius: 8px; }
 
