@@ -4,3 +4,9 @@ highlighter: rouge
 remote_theme: pages-themes/slate@v0.2.0
 plugins:
 - jekyll-remote-theme
+
+# Kramdown settings: ensure heading IDs are generated for TOC include
+kramdown:
+	auto_ids: true
+	toc_levels: 1..6
+	hard_wrap: false
