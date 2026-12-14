@@ -13,11 +13,18 @@
     });
   }
   if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
-    for (const tile of tiles) tile.addEventListener('pointermove', e => {
+    for (const tile of tiles) { tile.addEventListener('pointermove', e => {
       const r = tile.getBoundingClientRect();
       tile.style.setProperty('--mx', (e.clientX - r.left) + 'px');
       tile.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      const width = Math.max(1, r.width), height = Math.max(1, r.height);
+      const y = Math.max(-1, Math.min(1, (e.clientY-r.top)/height*2-1));
+      const x = Math.max(-1, Math.min(1, (e.clientX-r.left)/width*2-1));
+      tile.style.setProperty('--rx', (-y * 1.15).toFixed(2) + 'deg');
+      tile.style.setProperty('--ry', (x * 1.55).toFixed(2) + 'deg');
     }, {passive:true});
+      tile.addEventListener('pointerleave', () => {tile.style.removeProperty('--rx'); tile.style.removeProperty('--ry');});
+    }
   }
   const article = document.querySelector('.prose');
   const outline = document.querySelector('.outline');
