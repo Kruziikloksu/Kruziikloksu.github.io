@@ -1,0 +1,31 @@
+/* Exact shared hit targets + interaction affordances. Host app retains actions. */
+:root{--sc-target:44px;--sc-mark:32px;--sc-cut:5px 11px 5px 5px}
+staad-brand,staad-path{display:block;min-inline-size:0}
+.sc-brand{display:inline-flex;align-items:center;gap:7px;min-inline-size:0;max-inline-size:100%}
+.sc-hit{box-sizing:border-box;min-inline-size:var(--sc-target);min-block-size:var(--sc-target);display:inline-flex;align-items:center;justify-content:center;padding:0 9px;color:var(--staad-ink,#edf5ff);font:inherit;text-decoration:none;border:1px solid transparent;border-radius:var(--sc-cut);touch-action:manipulation}
+.sc-hit:is(:hover,[aria-expanded=true]){background:var(--staad-hover,#28415b);border-color:var(--staad-outline,#536f8c)}
+.sc-hit:active{background:var(--staad-action,#16293e)}
+.sc-hit:focus-visible,.sc-path a:focus-visible,.sc-popover :is(a,button):focus-visible{outline:2px solid var(--staad-accent,#b9d4f3);outline-offset:2px}
+.sc-mark{border-color:var(--staad-outline,#536f8c);background:var(--staad-action,#16293e);flex:none;padding:0}
+.sc-mark img{pointer-events:none}
+.sc-service{align-items:flex-start;flex-direction:column;justify-content:center;min-inline-size:var(--sc-target);overflow:hidden;padding-inline:7px}
+.sc-wordmark{font:645 11px/1.2 ui-monospace,monospace;letter-spacing:.105em;color:var(--staad-accent,#b9d4f3)}
+.sc-service-label{font:740 16px/1.25 system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-inline-size:100%}
+.sc-action,.sc-account{background:var(--staad-action,#16293e);border-color:var(--staad-outline,#536f8c);cursor:pointer}
+.sc-action:disabled{opacity:.55;cursor:not-allowed}
+.sc-disclosure{position:relative;min-inline-size:0}
+.sc-disclosure .sc-account{display:inline-flex;justify-content:flex-start;gap:6px;margin:0;list-style:none;max-inline-size:min(100%,266px)}
+.sc-disclosure summary::-webkit-details-marker{display:none}
+.sc-disclosure[open] .sc-account{border-color:var(--staad-accent,#b9d4f3)}
+.sc-disclosure .sc-popover{position:absolute;z-index:20;inset-block-start:calc(100% + 8px);inset-inline-end:0;box-sizing:border-box;min-inline-size:min(218px,calc(100vw - 38px));max-inline-size:calc(100vw - 38px);padding:7px;background:var(--staad-menu,#182b40);color:var(--staad-ink,#edf5ff);border:1px solid var(--staad-menu-edge,#637e99);border-radius:5px 14px 5px 5px;box-shadow:0 14px 32px #02060dbb}
+.sc-popover :is(a,button){min-block-size:var(--sc-target)}
+.sc-path-list{display:flex;align-items:center;gap:6px;overflow-x:auto;margin:0;padding:0 2px;list-style:none;font-size:.79rem;color:var(--staad-muted,#afc2d4)}
+.sc-path-item{white-space:nowrap}
+.sc-path-item+.sc-path-item::before{content:"/";padding-inline-end:6px;color:var(--staad-muted,#afc2d4)}
+.sc-path-item :is(a,[aria-current=page]){display:inline-flex;align-items:center;min-block-size:32px}
+.sc-path-item a{color:var(--staad-accent,#b9d4f3);text-decoration:none}
+.sc-path-item a:hover{text-decoration:underline}
+.sc-path-item [aria-current=page]{color:var(--staad-ink,#edf5ff)}
+@media(max-width:600px){.sc-brand{gap:4px}.sc-wordmark{font-size:9px}.sc-service-label{font-size:14.4px}.sc-hit{padding-inline:6px}.sc-mark{padding:0}}
+/* Win against pinned host-specific summary defaults without removing their other styling. */
+details[data-staad-account].sc-disclosure > summary.sc-account{box-sizing:border-box;min-inline-size:var(--sc-target);min-block-size:var(--sc-target);min-height:var(--sc-target)}

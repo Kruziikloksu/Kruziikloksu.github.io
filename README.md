@@ -20,3 +20,5 @@ bundle exec jekyll serve
 ## 部署
 
 源为 `blog` 分支的 `/ (root)`，而不是旧站分支。`main` 不需要修改。私有仓库的 Pages 发布资格取决于 GitHub 方案；不要为开启 Pages 而把带有旧历史的仓库改公开。公开站点需要先在 GitHub 验证自定义域，再绑定站点；DNSPod 仅为 `blog` 增加 CNAME，指向 `kruziikloksu.github.io`。最后启用 HTTPS 强制跳转并验证域名、文章和 RSS。
+
+页眉以与 Index 相同的 `assets/suite/` 组件渲染，头图区共用 `assets/staad-feature-v1.css` 的版式与遮罩。本地保留这些资源，正文访问不依赖家中网关在线。

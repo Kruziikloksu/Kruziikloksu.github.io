@@ -8,14 +8,20 @@
 {% feed_meta %}
 <link rel="stylesheet" href="{{ '/assets/frostglass.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/blog.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/staad-feature-v1.css' | relative_url }}">
+<script type="module" src="{{ '/assets/suite/masthead-v1.js' | relative_url }}"></script>
 <link rel="icon" href="{{ '/assets/mark.png' | relative_url }}" type="image/png">
 <script defer src="{{ '/assets/blog.js' | relative_url }}"></script>
 </head>
 <body class="frostglass">
 <a class="skip" href="#content">跳到正文</a>
-<header class="shell top frost-panel">
-  <a class="wordmark" href="{{ '/' | relative_url }}"><img width="30" height="30" alt="" src="{{ '/assets/mark.png' | relative_url }}"><span>STAADNAUVAAL</span></a>
-  <nav aria-label="主要导航"><a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>博客</a><a href="{{ site.portal_url }}" target="_blank" rel="noopener">索引 <span aria-hidden="true">↗</span></a></nav>
+<header class="shell masthead-wrap">
+  <staad-chrome service="博客" home="{{ '/' | relative_url }}">
+    <a class="masthead-fallback" href="{{ '/' | relative_url }}">STAADNAUVAAL · 博客</a>
+    <nav slot="tools" class="masthead-tools" aria-label="主要导航">
+      <a href="{{ site.portal_url }}" target="_blank" rel="noopener noreferrer">Index <span aria-hidden="true">↗</span></a>
+    </nav>
+  </staad-chrome>
 </header>
 <main id="content" class="shell" tabindex="-1">{{ content }}</main>
 <footer class="shell foot frost-panel"><span>© {{ site.time | date: '%Y' }} Kruziikloksu</span><div><a href="{{ '/feed.xml' | relative_url }}">RSS 订阅</a><a href="{{ site.portal_url }}" target="_blank" rel="noopener">索引 <span aria-hidden="true">↗</span></a></div></footer>
