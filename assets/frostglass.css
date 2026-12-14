@@ -1,0 +1,26 @@
+/* Shared visual layer for Staadnauvaal. Opt into frost-card only for interactive navigation. */
+:root{--frost-reading:#111e30;--frost-border:#3d536a;--frost-highlight:#d6e8f52b;--frost-ease:cubic-bezier(.22,.8,.25,1)}
+body.frostglass{isolation:isolate;background:radial-gradient(ellipse at 80% -10%,#273e54,transparent 52%),radial-gradient(ellipse at 0% 85%,#182a4055,transparent 57%),#0b1320}
+body.frostglass::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(124deg,#a4bed21f 0 1px,transparent 1px 18px),radial-gradient(ellipse at 35% -15%,#cadeed32,transparent 47%);mask-image:radial-gradient(ellipse at 100% 0%,#000 0,transparent 58%);opacity:.28}
+.frost-panel{border-color:var(--frost-border);box-shadow:inset 0 1px 0 var(--frost-highlight)}
+.frost-reading{background:var(--frost-reading);border-color:var(--frost-border);box-shadow:inset 0 1px 0 #e2f1ff12}
+.frost-card{box-shadow:inset 0 1px 0 var(--frost-highlight)}
+@supports(backdrop-filter:blur(1px)){.frost-card{backdrop-filter:blur(6px)}}
+.frost-card::before{transform:translate(var(--dx,0px),var(--dy,0px));transition:opacity .2s var(--frost-ease)}
+.frost-card::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;border-radius:inherit;padding:1px;background:radial-gradient(145px circle at var(--rim-x,80%) var(--rim-y,0%),#dacfad66,#a9a7e55c 28%,#9ed9ec4b 50%,transparent 86%);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;opacity:0;transition:opacity .23s var(--frost-ease)}
+.frost-card:hover::after,.frost-card:focus-within::after,.frost-card:active::after{opacity:1}
+@media(hover:none){.frost-card:active{border-color:#8dabc5}.frost-card:hover:not(:active):not(:focus-within)::after{opacity:0}}
+@media(prefers-reduced-motion:reduce){.frost-card::before{transform:none}.frost-card::before,.frost-card::after{transition:none}}
+
+.frost-entry{position:relative}
+.frost-sweep{position:absolute;inset:0;pointer-events:none;border-radius:inherit;overflow:hidden;z-index:2;padding:1px;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude}
+.frost-arrive .frost-sweep::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 36%,#a7d4f280 50%,#e2c99e2b 54%,transparent 66%);animation:frost-trace 630ms var(--frost-ease) both}
+@keyframes frost-trace{0%{transform:translateX(-80%);opacity:0}22%{opacity:.9}80%{opacity:.75}100%{transform:translateX(80%);opacity:0}}
+@media(prefers-reduced-motion:reduce){.frost-arrive .frost-sweep::after,.frost-arrive.hero::before{animation:none!important}.frost-arrive .frost-sweep::after{display:none}}
+
+@supports not (mask-composite:exclude){.frost-card::after,.frost-sweep{display:none!important}}
+
+body.frostglass{--night:url("night-landscape.webp");--night-size:cover;--night-pos:18% center}
+body.frostglass::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:var(--night) var(--night-pos)/var(--night-size) no-repeat;opacity:.48;mask-image:linear-gradient(transparent 6%,#000 55%,#000)}
+@media(max-aspect-ratio:1/1){body.frostglass{--night:url("night-portrait.webp");--night-size:100% auto;--night-pos:center bottom}body.frostglass::after{opacity:.54;mask-image:linear-gradient(transparent 12%,#000 63%,#000)}}
+@media(forced-colors:active){body.frostglass::before,body.frostglass::after,.frost-sweep,.frost-card::before,.frost-card::after{display:none!important}}

@@ -15,7 +15,7 @@ bundle install
 bundle exec jekyll serve
 ```
 
-预览草稿加 `--drafts`。页面代码放在 `_layouts/`，全站主题和动效集中在 `assets/blog.css` 与 `assets/blog.js`。头图复用 Staadnauvaal 的狼剪影素材，不向家庭服务器请求图片。
+预览草稿加 `--drafts`。页面代码放在 `_layouts/`，可跨站复用的背景和表面规则在 `assets/frostglass.css`，博客布局在 `assets/blog.css`，动效在 `assets/blog.js`。头图、双狼横竖屏背景和图标复用 Staadnauvaal Index 素材的本地副本，不向家庭服务器请求图片。
 
 ## 部署
 

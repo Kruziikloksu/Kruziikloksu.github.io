@@ -1,4 +1,13 @@
 (() => {
+  const entry = document.querySelector('.frost-entry');
+  if (entry && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    try {
+      if (!sessionStorage.getItem('staad-frost-entry')) {
+        sessionStorage.setItem('staad-frost-entry','1');
+        entry.classList.add('frost-arrive');
+      }
+    } catch { /* Motion is optional when storage is disabled. */ }
+  }
   const tiles = [...document.querySelectorAll('.tile')];
   const search = document.querySelector('.search');
   const input = search?.querySelector('input');
@@ -15,15 +24,17 @@
   if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
     for (const tile of tiles) { tile.addEventListener('pointermove', e => {
       const r = tile.getBoundingClientRect();
-      tile.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      tile.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      const width = Math.max(1, r.width), height = Math.max(1, r.height);
-      const y = Math.max(-1, Math.min(1, (e.clientY-r.top)/height*2-1));
-      const x = Math.max(-1, Math.min(1, (e.clientX-r.left)/width*2-1));
-      tile.style.setProperty('--rx', (-y * 1.15).toFixed(2) + 'deg');
-      tile.style.setProperty('--ry', (x * 1.55).toFixed(2) + 'deg');
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const cx=r.width/2, cy=r.height/2;
+      const extent=Math.max(Math.abs(x-cx)/Math.max(1,cx), Math.abs(y-cy)/Math.max(1,cy));
+      const reach=extent < .16 ? 0 : 1/Math.max(extent,.16);
+      tile.style.setProperty('--rim-x', (reach ? cx+(x-cx)*reach : cx) + 'px');
+      tile.style.setProperty('--rim-y', (reach ? cy+(y-cy)*reach : 0) + 'px');
+      tile.style.setProperty('--mx', x + 'px');
+      tile.style.setProperty('--my', y + 'px');
+      tile.style.setProperty('--dx', ((x / Math.max(1,r.width) - .5) * 11).toFixed(1) + 'px');
+      tile.style.setProperty('--dy', ((y / Math.max(1,r.height) - .5) * 9).toFixed(1) + 'px');
     }, {passive:true});
-      tile.addEventListener('pointerleave', () => {tile.style.removeProperty('--rx'); tile.style.removeProperty('--ry');});
     }
   }
   const article = document.querySelector('.prose');

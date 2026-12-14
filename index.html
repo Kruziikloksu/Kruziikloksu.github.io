@@ -2,14 +2,15 @@
 layout: default
 title: 博客
 ---
-<section class="hero" aria-labelledby="blog-title">
+<section class="hero frost-entry" aria-labelledby="blog-title">
+  <span class="frost-sweep" aria-hidden="true"></span>
   <div class="hero-copy"><p class="eyebrow"><span class="spark" aria-hidden="true"></span> 项目手记与技术笔记</p><h1 id="blog-title">Staadnauvaal 博客</h1><p>记录开发、设计和制作过程中值得留下的东西。</p><a class="jump" href="#articles">浏览文章 <span aria-hidden="true">↓</span></a></div>
 </section>
 <section class="listing" id="articles" aria-labelledby="articles-title">
   <div class="list-head"><div><p class="eyebrow">文章归档</p><h2 id="articles-title">最新文章<span class="count" aria-label="{{ site.posts.size }} 篇">{% if site.posts.size < 10 %}0{% endif %}{{ site.posts.size }}</span></h2></div>
   <label class="search" hidden><span>筛选文章</span><input type="search" placeholder="标题、标签或摘要"></label></div>
   <ul class="post-list">{% for post in site.posts %}
-    <li class="tile" data-tags="{{ post.tags | join: ' ' | escape }}"><a href="{{ post.url | relative_url }}">
+    <li class="tile frost-card" data-tags="{{ post.tags | join: ' ' | escape }}"><a href="{{ post.url | relative_url }}">
       <div class="tile-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time><span class="tile-arrow" aria-hidden="true">↗</span></div>
       <h3>{{ post.title | escape }}</h3>
       <p>{{ post.description | default: post.excerpt | strip_html | truncate: 115 | escape }}</p>
