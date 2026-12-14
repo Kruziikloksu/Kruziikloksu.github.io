@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<div class="reading-line" aria-hidden="true"></div>
+<nav class="crumb" aria-label="当前位置"><a href="{{ '/' | relative_url }}">博客</a><span aria-hidden="true">/</span><span aria-current="page">{{ page.title | escape }}</span></nav>
+<header class="post-head">
+  <p class="eyebrow"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>{% if page.tags.size > 0 %}<span aria-hidden="true">·</span><span>{{ page.tags | join: ' / ' | escape }}</span>{% endif %}</p>
+  <h1>{{ page.title | escape }}</h1>
+  {% if page.description %}<p class="lead">{{ page.description | escape }}</p>{% endif %}
+</header>
+<div class="story">
+  <aside class="outline" hidden><details open><summary>文章目录</summary><nav aria-label="文章章节"></nav></details></aside>
+  <article class="prose">{{ content }}</article>
+</div>
+<div class="return"><a href="{{ '/' | relative_url }}">← 所有文章</a></div>

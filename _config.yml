@@ -1,12 +1,17 @@
-title: AWOO
+title: Staadnauvaal
+tagline: 项目手记与技术笔记
+description: Staadnauvaal 的公开博客，记录开发、设计与制作。
+url: https://blog.staadnauvaal.top
+baseurl: ""
+lang: zh-CN
+timezone: Asia/Taipei
 markdown: kramdown
-highlighter: rouge
-remote_theme: pages-themes/slate@v0.2.0
+permalink: /posts/:slug/
+portal_url: https://staadnauvaal.top:15244/
 plugins:
-- jekyll-remote-theme
-
-# Kramdown settings: ensure heading IDs are generated for TOC include
-kramdown:
-  auto_ids: true
-  toc_levels: [1,2,3,4,5,6]
-  hard_wrap: false
+  - jekyll-feed
+  - jekyll-seo-tag
+exclude: [README.md, Gemfile, Gemfile.lock, writing]
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: post}

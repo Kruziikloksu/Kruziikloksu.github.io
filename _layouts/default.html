@@ -1,90 +1,22 @@
-<!DOCTYPE html>
-<html lang="{{ site.lang | default: "zh-CN" }}">
-
-  <head>
-    <meta charset='utf-8'>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width,maximum-scale=2">
-    <script>
-      (function(){
-        try{
-          if(localStorage && localStorage.getItem('blog_toc_collapsed_desktop') === '1'){
-            document.documentElement.classList.add('toc-collapsed');
-          }
-        }catch(e){}
-      })();
-    </script>
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
-    <link rel="stylesheet" type="text/css" media="screen" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
-    <link rel="stylesheet" type="text/css" media="screen" href="{{ '/assets/css/toc-sidebar.css?v=' | append: site.github.build_revision | relative_url }}">
-    <link rel="stylesheet" type="text/css" media="screen" href="{{ '/assets/css/dark-override.css?v=' | append: site.github.build_revision | relative_url }}">
-
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1320">
 {% seo %}
-    {% include head-custom.html %}
-  </head>
-
-  <body>
-
-    {%- capture toc_block -%}{% include toc.html html=content sanitize=true class="page_toc" -%}{%- endcapture -%}
-
-    <!-- HEADER -->
-    <div id="header_wrap" class="outer">
-        <header class="inner">
-          {% comment %} View on GitHub banner removed per request {% endcomment %}
-
-          <button id="header_back_btn" class="btn-flat" aria-label="返回上一页" onclick="(history.length>1?history.back():window.location='{{ '/' | relative_url }}')"><i class="material-icons">arrow_back</i></button>
-          <h1 id="project_title"><a href="{{ '/' | relative_url }}">{{ site.title | default: site.github.repository_name }}</a></h1>
-          <h2 id="project_tagline">{{ site.description | default: site.github.project_tagline }}</h2>
-
-          {% if toc_block != '' %}
-          <div class="header-controls">
-            <!-- mobile trigger: shown on small screens -->
-            <a href="#" data-target="slide-out" class="sidenav-trigger hide-on-med-and-up"><i class="material-icons">menu</i></a>
-          </div>
-          {% endif %}
-
-          {% if site.show_downloads %}
-            <section id="downloads">
-              <a class="zip_download_link" href="{{ site.github.zip_url }}">Download this project as a .zip file</a>
-              <a class="tar_download_link" href="{{ site.github.tar_url }}">Download this project as a tar.gz file</a>
-            </section>
-          {% endif %}
-        </header>
-    </div>
-
-    <!-- MAIN CONTENT -->
-    <div id="main_content_wrap" class="outer">
-      <div class="inner content_with_sidebar{% if toc_block != '' %}{% unless page.url == '/' or page.url == '/index.html' %} has-sidenav{% endunless %}{% endif %}">
-        {% if toc_block != '' %}
-          {% unless page.url == '/' or page.url == '/index.html' %}
-            <!-- Materialize sidenav: fixed on desktop, collapsible on mobile -->
-            <ul id="slide-out" class="sidenav sidenav-fixed">
-              <li class="sidebar-controls">
-                <a class="subheader">目录</a>
-              </li>
-              <li><div class="toc-container">{{ toc_block }}</div></li>
-            </ul>
-            <!-- Sidebar handle for desktop: toggles collapse -->
-            <div id="toc_handle" class="toc-handle hide-on-med-and-down" role="button" aria-label="Toggle sidebar" tabindex="0"></div>
-          {% endunless %}
-        {% endif %}
-
-        <section id="main_content"><div class="main_card">{{ content }}</div></section>
-      </div>
-    </div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
-    <script src="{{ '/assets/js/toc-toggle.js' | relative_url }}"></script>
-    <!-- toc-position.js disabled (caused unresponsive behaviour). Re-enable with a safe/throttled version if needed. -->
-
-    <!-- FOOTER  -->
-    <div id="footer_wrap" class="outer">
-      <footer class="inner">
-        {% if site.github.is_project_page %}
-        <p class="copyright">{{ site.title | default: site.github.repository_name }} maintained by <a href="{{ site.github.owner_url }}">{{ site.github.owner_name }}</a></p>
-        {% endif %}
-        <p>Published with <a href="https://pages.github.com">GitHub Pages</a></p>
-      </footer>
-    </div>
-  </body>
+{% feed_meta %}
+<link rel="stylesheet" href="{{ '/assets/blog.css' | relative_url }}">
+<link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}" type="image/svg+xml">
+<script defer src="{{ '/assets/blog.js' | relative_url }}"></script>
+</head>
+<body>
+<a class="skip" href="#content">跳到正文</a>
+<header class="shell top">
+  <a class="wordmark" href="{{ '/' | relative_url }}"><img width="30" height="30" alt="" src="{{ '/assets/mark.svg' | relative_url }}"><span>STAADNAUVAAL</span></a>
+  <nav aria-label="主要导航"><a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>博客</a><a href="{{ site.portal_url }}" target="_blank" rel="noopener">索引 <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main id="content" class="shell" tabindex="-1">{{ content }}</main>
+<footer class="shell foot"><span>© {{ site.time | date: '%Y' }} Kruziikloksu</span><div><a href="{{ '/feed.xml' | relative_url }}">RSS 订阅</a><a href="{{ site.portal_url }}" target="_blank" rel="noopener">索引 <span aria-hidden="true">↗</span></a></div></footer>
+</body>
 </html>
